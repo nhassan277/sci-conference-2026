@@ -348,6 +348,20 @@ export const sci2027Content = {
         summary: "Leads conference logistics, coordinating venues, equipment, hospitality, accommodation, transport and participant or speaker support needs.",
       },
     ],
+    mediaMarketingCommittee: {
+      title: "Media & Marketing Committee",
+      staff: {
+        name: "Dr. Abdelrahman Sherif",
+        department: "Department of Astronomy, Space Science and Meteorology",
+      },
+      assistantsTitle: "Student Media & Marketing Assistants",
+      assistants: [
+        { name: "Malak Khaled", qualification: "BSc in Petroleum Geology; Pre-Master’s studies in Geophysics" },
+        { name: "Ramez Hany", qualification: "BSc in Physics (Single Major); Pre-Master’s studies in Physics" },
+        { name: "Shahd Mohamed", qualification: "BSc in Physics and Astronomy; Pre-Master’s studies in Physics" },
+        { name: "Yasmin Mohamed", qualification: "BSc in Physics and Astronomy; MSc studies in Astronomy" },
+      ],
+    },
     facultyUrl: "https://scicu.net/",
     unitUrl: "https://scicu.net/Important%20Links/conference-organization",
   },

@@ -85,6 +85,28 @@ export default function Sci2027OrganizationUnit() {
             </div>
           </div>
         </section>
+        <section id="media-marketing-committee" aria-labelledby="media-marketing-committee-title" className="border-t border-[#063760]/10 bg-[#f7f2e7] py-16 md:py-20">
+          <div className="container">
+            <h2 id="media-marketing-committee-title" className="max-w-3xl font-serif text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-[#063760] sm:text-5xl">{conferenceOrganizationUnit.mediaMarketingCommittee.title}</h2>
+            <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+              <article className="border-t-4 border-[#d3a725] bg-[#063760] p-6 text-white sm:p-8">
+                <h3 className="font-serif text-2xl font-bold leading-tight">{conferenceOrganizationUnit.mediaMarketingCommittee.staff.name}</h3>
+                <p className="mt-4 text-sm leading-6 text-[#d5e0e6]">{conferenceOrganizationUnit.mediaMarketingCommittee.staff.department}</p>
+              </article>
+              <div>
+                <h3 className="text-xs font-extrabold uppercase leading-6 tracking-[0.14em] text-[#0d638b]">{conferenceOrganizationUnit.mediaMarketingCommittee.assistantsTitle}</h3>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {conferenceOrganizationUnit.mediaMarketingCommittee.assistants.map((assistant) => (
+                    <li key={assistant.name} className="border border-[#063760]/10 border-t-2 border-t-[#d3a725] bg-white p-5 sm:p-6">
+                      <h4 className="font-serif text-xl font-bold leading-tight text-[#063760]">{assistant.name}</h4>
+                      <p className="mt-3 text-sm leading-6 text-[#456374]">{assistant.qualification}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Sci2027Footer />
     </div>
