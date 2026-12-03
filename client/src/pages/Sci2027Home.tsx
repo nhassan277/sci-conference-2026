@@ -270,6 +270,7 @@ export default function Sci2027Home() {
             </div>
 
             <p id="international-payment-note" className="mt-4 border-l-2 border-[#e5bd4a] pl-4 text-sm leading-6 text-[#dbe8ec]"><span className="font-bold text-[#f0ca57]">*</span> {registrationFees.internationalPaymentNote}</p>
+            <a href={registrationFees.exchangeRateReference.url} target="_blank" rel="noopener noreferrer" aria-label={`${registrationFees.exchangeRateReference.label} (opens in a new tab)`} className="mt-3 inline-flex max-w-full items-center gap-2 text-sm font-bold text-[#f0ca57] underline decoration-[#f0ca57]/50 underline-offset-4 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd4a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#062f52]">{registrationFees.exchangeRateReference.label} <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
 
             <div className="mt-6 grid gap-4 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
               <article className="border border-[#e5bd4a]/45 bg-[#e5bd4a]/10 p-5 sm:p-6">

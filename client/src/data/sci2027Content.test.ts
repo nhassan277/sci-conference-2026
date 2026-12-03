@@ -393,6 +393,24 @@ describe("SCI 2027 public content", () => {
     expect(homeSource).toContain("min-w-[900px]");
   });
 
+  it("links official CBE exchange rates directly below the international payment note in a safe new tab", () => {
+    const homeSource = readFileSync(projectPath("client/src/pages/Sci2027Home.tsx"), "utf8");
+    const fees = sci2027Content.registrationFees as typeof sci2027Content.registrationFees & { exchangeRateReference?: { url: string; label: string } };
+    expect(fees.exchangeRateReference).toEqual({
+      url: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
+      label: "View official CBE exchange rates",
+    });
+    const anchor = homeSource.match(/<a\b[^>]*href=\{registrationFees\.exchangeRateReference\.url\}[^>]*>/u)?.[0] ?? "";
+    expect(anchor).toContain('target="_blank"');
+    expect(anchor).toContain('rel="noopener noreferrer"');
+    expect(anchor).toContain("opens in a new tab");
+    expect(anchor).toContain("focus-visible:ring-2");
+    expect(homeSource).toContain("{registrationFees.exchangeRateReference.label}");
+    const position = homeSource.indexOf("href={registrationFees.exchangeRateReference.url}");
+    expect(position).toBeGreaterThan(homeSource.indexOf('id="international-payment-note"'));
+    expect(position).toBeLessThan(homeSource.indexOf("registrationFees.addOns.map"));
+  });
+
   it("links the optional Fleet Club El Gezira dinner from fees to a standalone six-photo static gallery without social-contact details", () => {
     const homeSource = readFileSync(projectPath("client/src/pages/Sci2027Home.tsx"), "utf8");
     const galaSource = publicPageSource("Sci2027GalaDinner");

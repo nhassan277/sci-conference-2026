@@ -791,6 +791,10 @@ export const sci2027Content = {
       { label: "Attendance + GJSR publication", amounts: ["Not available", "EGP 750", "EGP 2,000", "USD 300"] },
     ],
     internationalPaymentNote: "International participants pay the equivalent of USD 300 in Egyptian pounds, at the Central Bank of Egypt exchange rate on the day of payment.",
+    exchangeRateReference: {
+      url: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
+      label: "View official CBE exchange rates",
+    },
     publicationOption: {
       title: "Attendance + GJSR publication",
       feeSummary: "Postgraduate: EGP 750 · Prof. & Faculty / Researchers / Non-academic participants: EGP 2,000 · International participants: USD 300 (payable in EGP)",
