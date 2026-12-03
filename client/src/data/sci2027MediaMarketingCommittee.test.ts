@@ -34,23 +34,30 @@ describe("approved Media & Marketing Committee", () => {
     ]);
   });
 
-  it("renders an independent text-only section after existing members with responsive student cards", () => {
-    expect(page).toContain('id="media-marketing-committee"');
-    expect(page).toContain('aria-labelledby="media-marketing-committee-title"');
-    expect(page).toContain('id="media-marketing-committee-title"');
+  it("nests all assistants in one photo-free white card after existing members in the same grid", () => {
+    expect(page).not.toContain('<section id="media-marketing-committee"');
+    const card = page.match(/<article id="media-marketing-committee"[\s\S]*?<\/article>/)?.[0] ?? "";
+    expect(card).toContain('aria-labelledby="media-marketing-committee-name"');
+    expect(card).toContain('<h3 id="media-marketing-committee-name"');
     for (const field of ["title", "staff.name", "staff.department", "assistantsTitle", "assistants.map"]) {
-      expect(page).toContain(`conferenceOrganizationUnit.mediaMarketingCommittee.${field}`);
+      expect(card).toContain(`conferenceOrganizationUnit.mediaMarketingCommittee.${field}`);
     }
-    expect(page).toContain("{assistant.name}");
-    expect(page).toContain("{assistant.qualification}");
-    const start = page.indexOf('<section id="media-marketing-committee"');
-    expect(start).toBeGreaterThan(page.indexOf("conferenceOrganizationUnit.leaders.map"));
-    expect(start).toBeLessThan(page.indexOf("</main>"));
-    const section = page.slice(start, page.indexOf("</main>"));
-    expect(section).toContain("sm:grid-cols-2");
-    expect(section).not.toContain("<img");
-    expect(section).not.toContain("Photo to be announced");
-    expect(section).not.toMatch(/[\u0600-\u06FF]/u);
+    expect(card).toContain("{assistant.name}");
+    expect(card).toContain("{assistant.qualification}");
+    const start = page.indexOf('<article id="media-marketing-committee"');
+    const memberMapEnd = page.indexOf("              })}", page.indexOf("conferenceOrganizationUnit.leaders.map"));
+    expect(start).toBeGreaterThan(memberMapEnd);
+    expect(page.slice(memberMapEnd, start).trim()).toBe("})}");
+    expect(page.slice(start + card.length).trimStart().startsWith("</div>")).toBe(true);
+    expect(page).toContain('className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"');
+    expect(card).toContain("bg-white shadow-sm");
+    expect(card).toContain('className="border-t-4 border-[#d3a725] p-5"');
+    expect(card).toContain('className="mt-4 border-t border-[#063760]/10 pt-3"');
+    expect(card).toContain("<ul");
+    expect(card).not.toContain("<img");
+    expect(card).not.toContain("Photo to be announced");
+    expect(card).not.toContain("aspect-");
+    expect(card).not.toMatch(/min-h-|role="img"|<section|sm:grid-cols-2|[\u0600-\u06FF]/u);
   });
 
   it("preserves all eight existing members, Rania's lead role and the sponsorship assistants", () => {
