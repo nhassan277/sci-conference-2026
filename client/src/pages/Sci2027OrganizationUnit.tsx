@@ -82,6 +82,16 @@ export default function Sci2027OrganizationUnit() {
                   </article>
                 );
               })}
+              <article id="printing-logistics-member" aria-labelledby="printing-logistics-member-name" className="group overflow-hidden border border-[#063760]/10 bg-white shadow-sm">
+                <div className="aspect-[4/5] overflow-hidden bg-[#edf4f3]">
+                  <img src={conferenceOrganizationUnit.printingLogisticsMember.photo} alt={`Portrait of ${conferenceOrganizationUnit.printingLogisticsMember.name}`} width={conferenceOrganizationUnit.printingLogisticsMember.photoWidth} height={conferenceOrganizationUnit.printingLogisticsMember.photoHeight} loading="lazy" className="h-full w-full object-cover object-top transition duration-500 motion-safe:group-hover:scale-[1.03]" />
+                </div>
+                <div className="border-t-4 border-[#d3a725] p-5">
+                  <h3 id="printing-logistics-member-name" className="font-serif text-xl font-bold leading-tight text-[#063760]">{conferenceOrganizationUnit.printingLogisticsMember.name}</h3>
+                  <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.12em] leading-5 text-[#0d638b]">{conferenceOrganizationUnit.printingLogisticsMember.role}</p>
+                  <p className="mt-3 text-xs leading-5 text-[#617986]">{conferenceOrganizationUnit.printingLogisticsMember.department}</p>
+                </div>
+              </article>
               <article id="media-marketing-committee" aria-labelledby="media-marketing-committee-name" className="group self-start overflow-hidden border border-[#063760]/10 bg-white shadow-sm">
                 <div className="border-t-4 border-[#d3a725] p-5">
                   <h3 id="media-marketing-committee-name" className="font-serif text-xl font-bold leading-tight text-[#063760]">{conferenceOrganizationUnit.mediaMarketingCommittee.staff.name}</h3>

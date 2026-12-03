@@ -47,7 +47,9 @@ describe("approved Media & Marketing Committee", () => {
     const start = page.indexOf('<article id="media-marketing-committee"');
     const memberMapEnd = page.indexOf("              })}", page.indexOf("conferenceOrganizationUnit.leaders.map"));
     expect(start).toBeGreaterThan(memberMapEnd);
-    expect(page.slice(memberMapEnd, start).trim()).toBe("})}");
+    const precedingCard = page.slice(memberMapEnd, start);
+    expect(precedingCard).toContain('<article id="printing-logistics-member"');
+    expect(precedingCard.trimEnd().endsWith("</article>")).toBe(true);
     expect(page.slice(start + card.length).trimStart().startsWith("</div>")).toBe(true);
     expect(page).toContain('className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"');
     expect(card).toContain("bg-white shadow-sm");

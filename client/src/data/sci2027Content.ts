@@ -348,6 +348,14 @@ export const sci2027Content = {
         summary: "Leads conference logistics, coordinating venues, equipment, hospitality, accommodation, transport and participant or speaker support needs.",
       },
     ],
+    printingLogisticsMember: {
+      name: "Dr. Mahmoud Negm Eldin",
+      role: "Printing Committee Lead & Logistics Support",
+      department: "Department of Astronomy, Space Science and Meteorology",
+      photo: "/sci-2027/portraits/mahmoud-negm-eldin.0db20d0f.webp",
+      photoWidth: 1024,
+      photoHeight: 1536,
+    },
     mediaMarketingCommittee: {
       title: "Media & Marketing Committee",
       staff: {
