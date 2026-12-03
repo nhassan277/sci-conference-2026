@@ -27,7 +27,7 @@ const localAssetKeys = [
   "brochureArabic",
 ] as const;
 
-const emails = ["cou@sci.cu.edu.eg", "sci2027@sci.cu.edu.eg"] as const;
+const emails = ["cou@sci.cu.edu.eg", "sciconf2027@sci.cu.edu.eg"] as const;
 const recipients = emails.join(",");
 
 const englishOnlyPublicFiles = [

@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sci2027Content } from "./sci2027Content";
 
-const recipients = "cou@sci.cu.edu.eg,sci2027@sci.cu.edu.eg";
+const recipients = "cou@sci.cu.edu.eg,sciconf2027@sci.cu.edu.eg";
 const remainingNames = [
   "Prof. Walid Rahouma", "Prof. Mohamed Qarny", "Mrs. Manar Mohamed",
   "Dr. Nahla Osama", "Assoc. Prof. Rania Ali", "Dr. Nourhan Hassan",
@@ -41,11 +41,12 @@ describe("11 November confirmed committee, days and email corrections", () => {
   });
 
   it("replaces every central public Gmail destination with both approved institutional mailboxes", () => {
-    expect(sci2027Content.contact.officialEmails).toEqual(["cou@sci.cu.edu.eg", "sci2027@sci.cu.edu.eg"]);
+    expect(sci2027Content.contact.officialEmails).toEqual(["cou@sci.cu.edu.eg", "sciconf2027@sci.cu.edu.eg"]);
     expect(sci2027Content.contact.email).toBe(recipients);
     expect(sci2027Content.sponsorship.contactEmail).toBe(recipients);
     expect(sci2027Content.registrationFees.payment.confirmationEmail).toBe(recipients);
     expect(JSON.stringify(sci2027Content)).not.toContain("sci.conf.2027@gmail.com");
+    expect(JSON.stringify(sci2027Content)).not.toContain("sci2027@sci.cu.edu.eg");
   });
 
   it("shows the two institutional addresses once each in the footer with shared two-recipient routing", () => {

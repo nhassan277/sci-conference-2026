@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { sci2027Content } from "./sci2027Content";
 
 const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
-const emails = ["cou@sci.cu.edu.eg", "sci2027@sci.cu.edu.eg"] as const;
+const emails = ["cou@sci.cu.edu.eg", "sciconf2027@sci.cu.edu.eg"] as const;
 const recipients = emails.join(",");
 
 describe("approved Lovable presentation merge", () => {

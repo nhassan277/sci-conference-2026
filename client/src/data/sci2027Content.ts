@@ -29,7 +29,7 @@ export type ProgrammeDay = {
   sessions: BilingualText[];
 };
 
-const SCI2027_OFFICIAL_EMAILS = ["cou@sci.cu.edu.eg", "sci2027@sci.cu.edu.eg"] as const;
+const SCI2027_OFFICIAL_EMAILS = ["cou@sci.cu.edu.eg", "sciconf2027@sci.cu.edu.eg"] as const;
 const SCI2027_EMAIL_RECIPIENTS = SCI2027_OFFICIAL_EMAILS.join(",");
 
 const SCI2027_FORM_URLS = {
