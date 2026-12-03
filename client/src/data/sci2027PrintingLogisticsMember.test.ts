@@ -51,7 +51,7 @@ describe("approved printing and logistics member", () => {
     const mapEnd = page.indexOf("              })}", page.indexOf("conferenceOrganizationUnit.leaders.map"));
     expect(start).toBeGreaterThan(mapEnd);
     expect(page.slice(mapEnd, start).trim()).toBe("})}");
-    expect(page.slice(start + card.length).trimStart().startsWith('<article id="media-marketing-committee"')).toBe(true);
+    expect(page.slice(start + card.length).trimStart().startsWith('<article id="online-participation-member"')).toBe(true);
     expect(page.match(/<article id="printing-logistics-member"/gu)).toHaveLength(1);
     expect(card).not.toMatch(/Photo to be announced|[\u0600-\u06FF]/u);
   });

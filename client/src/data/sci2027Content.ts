@@ -356,6 +356,14 @@ export const sci2027Content = {
       photoWidth: 1024,
       photoHeight: 1536,
     },
+    onlineParticipationMember: {
+      name: "Prof. Dr. Soliman Mehawed",
+      role: "Online Participation & Technical Setup Lead",
+      department: "Department of Chemistry",
+      photo: "/sci-2027/portraits/soliman-mehawed.c47cba36.webp",
+      photoWidth: 1254,
+      photoHeight: 848,
+    },
     mediaMarketingCommittee: {
       title: "Media & Marketing Committee",
       staff: {
