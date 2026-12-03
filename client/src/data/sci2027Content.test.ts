@@ -820,7 +820,7 @@ describe("SCI 2027 public content", () => {
       "Assoc. Prof. Rania Ali | Media & Marketing Lead",
       "Dr. Nourhan Hassan | Sponsorship, Funding & Conference Website Lead",
       "Prof. Azza Shoukry | Public Relations & Sponsorship Committee",
-      "Dr. Dina Amr | Logistics Lead",
+      "Dr. Dina Amr | Logistics & Workshops Lead",
     ]);
     expect(unit.members.map((member) => member.name)).not.toContain("Prof. Rasha El-Nashar");
     expect(unit.members).not.toContainEqual(expect.objectContaining({ name: "Prof. Heba Mohamed Fahmy" }));
@@ -850,7 +850,8 @@ describe("SCI 2027 public content", () => {
       role: "Administrative & Media Officer",
       summary: "Supports the Unit’s administration through correspondence, records, scheduling and follow-up, and assists with media materials, announcements and communications.",
     });
-    expect(dina).toMatchObject({ department: "Biotechnology", role: "Logistics Lead" });
+    expect(dina).toMatchObject({ department: "Biotechnology", role: "Logistics & Workshops Lead" });
+    expect(unit.leaders.find((leader) => leader.name === "Dr. Dina Amr")?.role).toBe("Logistics & Workshops Lead");
     expect(dina?.summary).toMatch(/venues, equipment, hospitality, accommodation, transport/u);
     expect(unit.members).toContainEqual(expect.objectContaining({ name: "Mrs. Manar Mohamed", department: "Conference Organization Unit" }));
     expect(unit.members.find((member) => member.name === "Dr. Nourhan Hassan")?.summary).toMatch(/website design, content, user experience and ongoing updates/u);

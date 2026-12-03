@@ -29,7 +29,7 @@ describe("approved online participation member", () => {
     expect(unit.members).toHaveLength(8);
     expect(unit.leaders).toHaveLength(8);
     expect(unit.printingLogisticsMember.name).toBe("Dr. Mahmoud Negm Eldin");
-    expect(unit.members.find(member => member.name === "Dr. Dina Amr")?.role).toBe("Logistics Lead");
+    expect(unit.members.find(member => member.name === "Dr. Dina Amr")?.role).toBe("Logistics & Workshops Lead");
     expect(unit.leaders.find(leader => leader.name === "Assoc. Prof. Rania Ali")?.role).toBe("Media & Marketing Lead");
     expect(unit.mediaMarketingCommittee.staff.name).toBe("Dr. Abdelrahman Sherif");
     expect(unit.mediaMarketingCommittee.assistants).toHaveLength(4);

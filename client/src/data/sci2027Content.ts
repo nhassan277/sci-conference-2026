@@ -270,7 +270,7 @@ export const sci2027Content = {
       { name: "Assoc. Prof. Rania Ali", role: "Media & Marketing Lead", photo: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/PSkJsOizzoAdFQAU.png", assistants: [] },
       { name: "Dr. Nourhan Hassan", role: "Sponsorship, Funding & Conference Website Lead", photo: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/XmqZbYtFJfZufnpo.png", assistants: ["Youssef Saher Sayed (4th year student)", "Ziad Ahmed (4th year student)"] },
       { name: "Prof. Azza Shoukry", role: "Public Relations & Sponsorship Committee", photo: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/IsOEBmatIRWgXvnu.png", assistants: [] },
-      { name: "Dr. Dina Amr", role: "Logistics Lead", photo: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/zQTzqpzarsBUZHKc.png", assistants: [] },
+      { name: "Dr. Dina Amr", role: "Logistics & Workshops Lead", photo: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/zQTzqpzarsBUZHKc.png", assistants: [] },
     ],
     description:
       "The Conference Organization Unit at the Faculty of Science, Cairo University supports the planning, coordination, and professional management of scientific conferences and events, fostering academic and research collaboration locally and internationally.",
@@ -344,7 +344,7 @@ export const sci2027Content = {
       {
         name: "Dr. Dina Amr",
         department: "Biotechnology",
-        role: "Logistics Lead",
+        role: "Logistics & Workshops Lead",
         summary: "Leads conference logistics, coordinating venues, equipment, hospitality, accommodation, transport and participant or speaker support needs.",
       },
     ],
