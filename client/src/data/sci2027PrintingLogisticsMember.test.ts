@@ -21,7 +21,7 @@ describe("approved printing and logistics member", () => {
     expect(unit.printingLogisticsMember).toEqual({
       name: "Dr. Mahmoud Negm Eldin",
       role: "Printing Committee Lead & Logistics Support",
-      department: "Department of Astronomy, Space Science and Meteorology",
+      department: "Astronomy, Space Science and Meteorology",
       photo: expect.stringMatching(/^\/sci-2027\/portraits\/mahmoud-negm-eldin\.[a-f0-9]{8}\.webp$/u),
       photoWidth: 1024,
       photoHeight: 1536,

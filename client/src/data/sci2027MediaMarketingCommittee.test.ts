@@ -20,7 +20,7 @@ describe("approved Media & Marketing Committee", () => {
     expect(unit.mediaMarketingCommittee?.title).toBe("Media & Marketing Committee");
     expect(unit.mediaMarketingCommittee?.staff).toEqual({
       name: "Dr. Abdelrahman Sherif",
-      department: "Department of Astronomy, Space Science and Meteorology",
+      department: "Astronomy, Space Science and Meteorology",
     });
     expect(unit.mediaMarketingCommittee?.assistantsTitle).toBe("Student Media & Marketing Assistants");
   });

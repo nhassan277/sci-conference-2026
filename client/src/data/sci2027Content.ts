@@ -351,7 +351,7 @@ export const sci2027Content = {
     printingLogisticsMember: {
       name: "Dr. Mahmoud Negm Eldin",
       role: "Printing Committee Lead & Logistics Support",
-      department: "Department of Astronomy, Space Science and Meteorology",
+      department: "Astronomy, Space Science and Meteorology",
       photo: "/sci-2027/portraits/mahmoud-negm-eldin.0db20d0f.webp",
       photoWidth: 1024,
       photoHeight: 1536,
@@ -359,7 +359,7 @@ export const sci2027Content = {
     onlineParticipationMember: {
       name: "Prof. Dr. Soliman Mehawed",
       role: "Online Participation & Technical Setup Lead",
-      department: "Department of Chemistry",
+      department: "Chemistry",
       photo: "/sci-2027/portraits/soliman-mehawed.c47cba36.webp",
       photoWidth: 1254,
       photoHeight: 848,
@@ -368,7 +368,7 @@ export const sci2027Content = {
       title: "Media & Marketing Committee",
       staff: {
         name: "Dr. Abdelrahman Sherif",
-        department: "Department of Astronomy, Space Science and Meteorology",
+        department: "Astronomy, Space Science and Meteorology",
       },
       assistantsTitle: "Student Media & Marketing Assistants",
       assistants: [

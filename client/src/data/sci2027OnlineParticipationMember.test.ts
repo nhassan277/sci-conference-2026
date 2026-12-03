@@ -21,7 +21,7 @@ describe("approved online participation member", () => {
     expect(unit.onlineParticipationMember).toEqual({
       name: "Prof. Dr. Soliman Mehawed",
       role: "Online Participation & Technical Setup Lead",
-      department: "Department of Chemistry",
+      department: "Chemistry",
       photo: expect.stringMatching(/^\/sci-2027\/portraits\/soliman-mehawed\.[a-f0-9]{8}\.webp$/u),
       photoWidth: 1254,
       photoHeight: 848,
