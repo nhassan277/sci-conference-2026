@@ -778,20 +778,22 @@ export const sci2027Content = {
   registrationFees: {
     title: "Registration Fees & Payment",
     eyebrow: "Plan your participation",
-    description: "Choose the participation pathway and attendee group that reflect your SCI 2027 contribution. Fees below are in Egyptian pounds (EGP).",
+    description: "Choose the participation pathway and attendee group that reflect your SCI 2027 contribution. Local fees are shown in Egyptian pounds (EGP); international fees are shown in US dollars (USD), payable in Egyptian pounds.",
     audienceGroups: [
       "Undergraduate",
       "Postgraduate",
-      "Prof. & Faculty / Researchers",
+      "Prof. & Faculty / Researchers / Non-academic participants",
+      "International participants*",
     ],
     options: [
-      { label: "Attendance", amounts: ["EGP 250", "EGP 400", "EGP 1,000"] },
-      { label: "Attendance + presenting", amounts: ["EGP 350", "EGP 500", "EGP 1,500"] },
-      { label: "Attendance + GJSR publication", amounts: ["Not available", "EGP 750", "EGP 2,000"] },
+      { label: "Attendance", amounts: ["EGP 250", "EGP 400", "EGP 1,000", "USD 300"] },
+      { label: "Attendance + presenting", amounts: ["EGP 350", "EGP 500", "EGP 1,500", "USD 300"] },
+      { label: "Attendance + GJSR publication", amounts: ["Not available", "EGP 750", "EGP 2,000", "USD 300"] },
     ],
+    internationalPaymentNote: "International participants pay the equivalent of USD 300 in Egyptian pounds, at the Central Bank of Egypt exchange rate on the day of payment.",
     publicationOption: {
       title: "Attendance + GJSR publication",
-      feeSummary: "Postgraduate: EGP 750 · Prof. & Faculty / Researchers: EGP 2,000",
+      feeSummary: "Postgraduate: EGP 750 · Prof. & Faculty / Researchers / Non-academic participants: EGP 2,000 · International participants: USD 300 (payable in EGP)",
       condition: "The combined amount includes conference attendance and is payable only after the manuscript is accepted by GJSR through its editorial and peer-review process.",
       combinedWithAttendance: true,
       payableAfterJournalAcceptance: true,

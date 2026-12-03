@@ -247,27 +247,29 @@ export default function Sci2027Home() {
 
         <section id="registration-fees" className="scroll-mt-24 border-y border-[#d3a725]/25 bg-[#062f52] py-20 text-white md:py-28">
           <div className="container">
-            <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+            <div className="space-y-8">
               <div>
                 <p className="sci-eyebrow text-[#f0ca57]">{registrationFees.eyebrow}</p>
                 <h2 className="mt-4 max-w-xl font-serif text-4xl font-bold leading-[1.04] tracking-[-0.035em] sm:text-5xl">{registrationFees.title}</h2>
                 <p className="mt-6 max-w-xl text-lg leading-8 text-[#c1d3dc]">{registrationFees.description}</p>
               </div>
-              <div className="overflow-x-auto border border-white/15 bg-white/[0.06] shadow-[0_20px_45px_rgba(0,0,0,0.12)]">
-                <table className="w-full min-w-[680px] border-collapse text-left">
-                  <caption className="sr-only">SCI 2027 registration fee comparison in Egyptian pounds</caption>
+              <div role="region" aria-label="Registration fee comparison" tabIndex={0} className="overflow-x-auto border border-white/15 bg-white/[0.06] shadow-[0_20px_45px_rgba(0,0,0,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd4a]">
+                <table aria-describedby="international-payment-note" className="w-full min-w-[900px] border-collapse text-left">
+                  <caption className="sr-only">SCI 2027 registration fee comparison in EGP and USD</caption>
                   <thead className="bg-white/[0.08] text-[#f0ca57]">
                     <tr>
-                      <th scope="col" className="w-[32%] border-b border-white/15 px-5 py-4 text-[10px] font-extrabold uppercase tracking-[0.15em] sm:px-6">Registration option</th>
+                      <th scope="col" className="w-[26%] border-b border-white/15 px-5 py-4 text-[10px] font-extrabold uppercase tracking-[0.15em] sm:px-6">Registration option</th>
                       {registrationFees.audienceGroups.map((group) => <th key={group} scope="col" className="border-b border-l border-white/15 px-4 py-4 text-center text-[10px] font-extrabold uppercase leading-4 tracking-[0.12em] sm:px-5">{group}</th>)}
                     </tr>
                   </thead>
                   <tbody>
-                    {registrationFees.options.map((option, optionIndex) => <tr key={option.label} className={optionIndex === 2 ? "bg-[#e5bd4a]/10" : "bg-transparent"}><th scope="row" className="border-b border-white/10 px-5 py-5 text-sm font-bold leading-5 text-white sm:px-6">{option.label}</th>{option.amounts.map((amount, amountIndex) => <td key={`${option.label}-${registrationFees.audienceGroups[amountIndex]}`} className={`border-b border-l border-white/10 px-4 py-5 text-center font-serif text-xl font-bold sm:px-5 ${amount === "Not available" ? "text-[#b9ccd7]" : "text-[#f0ca57]"}`}>{amount}</td>)}</tr>)}
+                    {registrationFees.options.map((option, optionIndex) => <tr key={option.label} className={optionIndex === 2 ? "bg-[#e5bd4a]/10" : "bg-transparent"}><th scope="row" className="border-b border-white/10 px-5 py-5 text-sm font-bold leading-5 text-white sm:px-6">{option.label}</th>{option.amounts.map((amount, amountIndex) => <td key={`${option.label}-${registrationFees.audienceGroups[amountIndex]}`} className={`whitespace-nowrap border-b border-l border-white/10 px-4 py-5 text-center font-serif text-xl font-bold sm:px-5 ${amount === "Not available" ? "text-[#b9ccd7]" : "text-[#f0ca57]"}`}>{amount}</td>)}</tr>)}
                   </tbody>
                 </table>
               </div>
             </div>
+
+            <p id="international-payment-note" className="mt-4 border-l-2 border-[#e5bd4a] pl-4 text-sm leading-6 text-[#dbe8ec]"><span className="font-bold text-[#f0ca57]">*</span> {registrationFees.internationalPaymentNote}</p>
 
             <div className="mt-6 grid gap-4 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
               <article className="border border-[#e5bd4a]/45 bg-[#e5bd4a]/10 p-5 sm:p-6">

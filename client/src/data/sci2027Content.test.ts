@@ -309,7 +309,7 @@ describe("SCI 2027 public content", () => {
     expect(publication.feeCalloutLabel).toBe("Combined registration & publication option");
     expect(publication.paymentDetailsLinkLabel).toBe("View registration options & payment details");
     expect(publicationOption.title).toBe("Attendance + GJSR publication");
-    expect(publicationOption.feeSummary).toBe("Postgraduate: EGP 750 · Prof. & Faculty / Researchers: EGP 2,000");
+    expect(publicationOption.feeSummary).toBe("Postgraduate: EGP 750 · Prof. & Faculty / Researchers / Non-academic participants: EGP 2,000 · International participants: USD 300 (payable in EGP)");
     expect(publicationOption.combinedWithAttendance).toBe(true);
     expect(publicationOption.payableAfterJournalAcceptance).toBe(true);
     expect(publicationOption.condition).toContain("accepted by GJSR");
@@ -336,12 +336,13 @@ describe("SCI 2027 public content", () => {
     expect(fees.audienceGroups).toEqual([
       "Undergraduate",
       "Postgraduate",
-      "Prof. & Faculty / Researchers",
+      "Prof. & Faculty / Researchers / Non-academic participants",
+      "International participants*",
     ]);
     expect(fees.options).toEqual([
-      { label: "Attendance", amounts: ["EGP 250", "EGP 400", "EGP 1,000"] },
-      { label: "Attendance + presenting", amounts: ["EGP 350", "EGP 500", "EGP 1,500"] },
-      { label: "Attendance + GJSR publication", amounts: ["Not available", "EGP 750", "EGP 2,000"] },
+      { label: "Attendance", amounts: ["EGP 250", "EGP 400", "EGP 1,000", "USD 300"] },
+      { label: "Attendance + presenting", amounts: ["EGP 350", "EGP 500", "EGP 1,500", "USD 300"] },
+      { label: "Attendance + GJSR publication", amounts: ["Not available", "EGP 750", "EGP 2,000", "USD 300"] },
     ]);
     expect(fees.publicationOption).toMatchObject({
       title: "Attendance + GJSR publication",
@@ -375,6 +376,21 @@ describe("SCI 2027 public content", () => {
     expect(homeSource).not.toContain("registrationFees.categories.map");
     expect(homeSource).toContain('mailto:${registrationFees.payment.confirmationEmail}');
     expect(homeSource).not.toContain("createCheckoutSession");
+  });
+
+  it("explains international EGP conversion beside an accessible mixed-currency registration table", () => {
+    const homeSource = readFileSync(projectPath("client/src/pages/Sci2027Home.tsx"), "utf8");
+    const fees = sci2027Content.registrationFees as typeof sci2027Content.registrationFees & { internationalPaymentNote?: string };
+    expect(fees.internationalPaymentNote).toBe("International participants pay the equivalent of USD 300 in Egyptian pounds, at the Central Bank of Egypt exchange rate on the day of payment.");
+    expect(fees.description).toContain("international fees are shown in US dollars (USD), payable in Egyptian pounds");
+    expect(fees.options.every(option => option.amounts.length === fees.audienceGroups.length)).toBe(true);
+    expect(homeSource).toContain("SCI 2027 registration fee comparison in EGP and USD");
+    expect(homeSource).toContain('aria-describedby="international-payment-note"');
+    expect(homeSource).toContain('id="international-payment-note"');
+    expect(homeSource).toContain("{registrationFees.internationalPaymentNote}");
+    expect(homeSource).toContain('role="region"');
+    expect(homeSource).toContain("tabIndex={0}");
+    expect(homeSource).toContain("min-w-[900px]");
   });
 
   it("links the optional Fleet Club El Gezira dinner from fees to a standalone six-photo static gallery without social-contact details", () => {
