@@ -53,7 +53,7 @@ describe("approved online participation member", () => {
     const printingStart = page.indexOf('<article id="printing-logistics-member"');
     expect(start).toBeGreaterThan(printingStart);
     expect(page.slice(printingStart + printing.length, start).trim()).toBe("");
-    expect(page.slice(start + card.length).trimStart().startsWith('<article id="media-marketing-committee"')).toBe(true);
+    expect(page.slice(start + card.length).trimStart().startsWith('<article id="online-lectures-posters-member"')).toBe(true);
     expect(page.match(/<article id="online-participation-member"/gu)).toHaveLength(1);
     expect(card).not.toMatch(/Photo to be announced|[\u0600-\u06FF]/u);
     expect(card).not.toMatch(/<a(?:\s|>)/u);

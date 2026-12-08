@@ -364,6 +364,16 @@ export const sci2027Content = {
       photoWidth: 1254,
       photoHeight: 848,
     },
+    onlineLecturesPostersMember: {
+      name: "Haitham Nasr",
+      academicTitle: "Assistant Lecturer",
+      role: "Online Lectures & E-Posters Committee",
+      department: "Geology",
+      collaboration: "Working with Prof. Dr. Soliman Mehawed",
+      photo: "/sci-2027/portraits/haitham-nasr.0bf48dab.webp",
+      photoWidth: 1177,
+      photoHeight: 1337,
+    },
     mediaMarketingCommittee: {
       title: "Media & Marketing Committee",
       staff: {
