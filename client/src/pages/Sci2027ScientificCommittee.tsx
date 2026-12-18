@@ -35,6 +35,16 @@ export default function Sci2027ScientificCommittee() {
               </div>
               {chair && (
                 <aside className="min-w-0 border-l-4 border-[#d3a725] bg-white/10 p-6 backdrop-blur-sm">
+                  {chair.portrait && (
+                    <img
+                      src={chair.portrait.url}
+                      width={chair.portrait.width}
+                      height={chair.portrait.height}
+                      alt={chair.portrait.alt}
+                      loading="eager"
+                      className="mb-4 h-24 w-24 rounded-xl border border-[#d3a725] bg-[#f7f2e7] object-contain sm:h-28 sm:w-28"
+                    />
+                  )}
                   <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#f0ca57]">{chairRole}</p>
                   <p className="mt-4 break-words font-serif text-2xl font-bold leading-tight">{chair.name}</p>
                   <p className="mt-3 break-words text-sm leading-6 text-[#d8e5eb]">{chair.expertise}</p>
@@ -100,6 +110,16 @@ export default function Sci2027ScientificCommittee() {
                           className="min-w-0 overflow-hidden break-words border border-[#063760]/10 bg-white shadow-sm scroll-mt-28"
                         >
                           <div className="border-t-4 border-[#d3a725] p-5 sm:p-6">
+                            {member.portrait && (
+                              <img
+                                src={member.portrait.url}
+                                width={member.portrait.width}
+                                height={member.portrait.height}
+                                alt={member.portrait.alt}
+                                loading="lazy"
+                                className="mb-4 h-24 w-24 rounded-xl border border-[#d3a725] bg-[#f7f2e7] object-contain"
+                              />
+                            )}
                             {isChair && (
                               <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ad8618]">{chairRole}</p>
                             )}

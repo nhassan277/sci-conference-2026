@@ -18,7 +18,9 @@ Use the twelve English display names and exact departments/expertise in client/s
 
 Prof. Gamal Abdel Nasser Madbouly is Scientific Committee Chair and remains the first Track 4 member, Physics, Professor of Solid-State Physics. Feature him in a chair callout linked to his Track 4 card and mark that card with the chair role. No unapproved chair duties or hierarchy for other members.
 
-Use text-only responsive member cards with name, department and expertise, no photos or placeholders. Prof. Sahar Ahmed Ali Fadl Allah additionally displays Intellectual Property Office Member as a separate line. All twelve cards must be readable on mobile, tablet and desktop with accessible section/member headings and keyboard-accessible links.
+Use responsive member cards with name, department and expertise. The organizer approved ten supplied portraits, including the final small photo for Prof. Sahar Ahmed Ali Fadl Allah and the later Prof. Abdo Elfiky upload. Extract only portrait regions from supplied posters without changing faces or original files. Display compact contain-fitted photos, with the same chair portrait in his hero callout and Track 4 card. Prof. Mohamed Magdy Abdel Wahab and Prof. Fawzy Ahmed Abdel Salam remain text-only without placeholders or empty photo spaces. Preserve all approved name spellings and track assignments even where poster labels differ.
+
+Prof. Sahar Ahmed Ali Fadl Allah additionally displays Intellectual Property Office Member as a separate line. All twelve cards must be readable on mobile, tablet and desktop with accessible section/member headings and keyboard-accessible links.
 
 ## Delivery
 
