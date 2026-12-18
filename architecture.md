@@ -8,7 +8,7 @@ Development is platform-managed through runtime/dev-commands with web: pnpm dev,
 
 ## Design continuity
 
-Reuse the established conference editorial identity: deep navy #063760, gold #d3a725/#f0ca57 and ivory #fffdf8/#f7f2e7; serif display headings and compact sans-serif metadata. Existing Header/Footer, container widths, network motif and restrained border/shadow treatments remain the shared design foundation. Scientific Committee portraits are organizer-supplied images, not generated or decorative imagery; display compact square contain-fitted windows with subtle gold borders, neutral backgrounds and rounded corners.
+Reuse the established conference editorial identity: deep navy #063760, gold #d3a725/#f0ca57 and ivory #fffdf8/#f7f2e7; serif display headings and compact sans-serif metadata. Existing Header/Footer, container widths, network motif and restrained border/shadow treatments remain the shared design foundation. Scientific Committee portraits are organizer-supplied images, not generated or decorative imagery; display all ten in compact circular contain-fitted windows using rounded-full, with unchanged dimensions, subtle gold borders and neutral backgrounds.
 
 ## Scientific Committee addition
 

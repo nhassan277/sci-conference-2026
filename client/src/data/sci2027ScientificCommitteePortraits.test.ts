@@ -68,6 +68,7 @@ describe("approved Scientific Committee portraits", () => {
         expect(image).toContain(`height="${member.portrait?.height}"`);
         expect(image).toContain('loading="lazy"');
         expect(image).toContain("object-contain");
+        expect(image).toContain("rounded-full");
         expect(image).not.toContain("object-cover");
         expect(article.match(/<img\b/gu)).toHaveLength(1);
       } else {
@@ -85,6 +86,7 @@ describe("approved Scientific Committee portraits", () => {
     expect(aside).toContain(`src="${member.portrait?.url}"`);
     expect(aside).toContain('loading="eager"');
     expect(aside).toContain("object-contain");
+    expect(aside.match(/<img\b[^>]*>/u)?.[0]).toContain("rounded-full");
     expect(aside).toContain("Scientific Committee Chair");
     expect(card(markup, member.id)).toContain(`src="${member.portrait?.url}"`);
   });

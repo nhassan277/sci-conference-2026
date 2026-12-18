@@ -42,7 +42,7 @@ export default function Sci2027ScientificCommittee() {
                       height={chair.portrait.height}
                       alt={chair.portrait.alt}
                       loading="eager"
-                      className="mb-4 h-24 w-24 rounded-xl border border-[#d3a725] bg-[#f7f2e7] object-contain sm:h-28 sm:w-28"
+                      className="mb-4 h-24 w-24 rounded-full border border-[#d3a725] bg-[#f7f2e7] object-contain sm:h-28 sm:w-28"
                     />
                   )}
                   <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#f0ca57]">{chairRole}</p>
@@ -117,7 +117,7 @@ export default function Sci2027ScientificCommittee() {
                                 height={member.portrait.height}
                                 alt={member.portrait.alt}
                                 loading="lazy"
-                                className="mb-4 h-24 w-24 rounded-xl border border-[#d3a725] bg-[#f7f2e7] object-contain"
+                                className="mb-4 h-24 w-24 rounded-full border border-[#d3a725] bg-[#f7f2e7] object-contain"
                               />
                             )}
                             {isChair && (
