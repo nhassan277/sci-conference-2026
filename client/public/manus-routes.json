@@ -1,0 +1,125 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/attendance"
+    },
+    {
+      "path": "/sponsorship"
+    },
+    {
+      "path": "/sponsor"
+    },
+    {
+      "path": "/sponsors"
+    },
+    {
+      "path": "/videos"
+    },
+    {
+      "path": "/programme"
+    },
+    {
+      "path": "/programme-workshops"
+    },
+    {
+      "path": "/workshops"
+    },
+    {
+      "path": "/venue"
+    },
+    {
+      "path": "/gala-dinner"
+    },
+    {
+      "path": "/media-registration-2027"
+    },
+    {
+      "path": "/sponsor-registration-2027"
+    },
+    {
+      "path": "/conference-organization-unit"
+    },
+    {
+      "path": "/scientific-committee",
+      "title": "Scientific Committee"
+    },
+    {
+      "path": "/schedule"
+    },
+    {
+      "path": "/archive-2026"
+    },
+    {
+      "path": "/support"
+    },
+    {
+      "path": "/checkin"
+    },
+    {
+      "path": "/checkin-dashboard"
+    },
+    {
+      "path": "/admin"
+    },
+    {
+      "path": "/admin-management"
+    },
+    {
+      "path": "/audit-log"
+    },
+    {
+      "path": "/digest-settings"
+    },
+    {
+      "path": "/survey/:token"
+    },
+    {
+      "path": "/tracks"
+    },
+    {
+      "path": "/tracks/:trackId"
+    },
+    {
+      "path": "/committees"
+    },
+    {
+      "path": "/speakers"
+    },
+    {
+      "path": "/media-registration"
+    },
+    {
+      "path": "/awards"
+    },
+    {
+      "path": "/abstracts"
+    },
+    {
+      "path": "/sponsor-dashboard"
+    },
+    {
+      "path": "/admin/committees"
+    },
+    {
+      "path": "/admin/speakers"
+    },
+    {
+      "path": "/volunteer"
+    },
+    {
+      "path": "/admin/volunteers"
+    },
+    {
+      "path": "/admin/announcements"
+    },
+    {
+      "path": "/workshop/gee-remote-sensing"
+    },
+    {
+      "path": "/live-gallery"
+    }
+  ]
+}

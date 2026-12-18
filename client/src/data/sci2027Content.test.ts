@@ -737,7 +737,8 @@ describe("SCI 2027 public content", () => {
     expect(committeesPosition).toBeGreaterThan(homeSource.indexOf("sci2027Content.patronage.map"));
     expect(committeesPosition).toBeLessThan(homeSource.indexOf('href="/programme-workshops"'));
     expect(homeSource).toContain("Scientific Committee");
-    expect(homeSource).toContain("To be announced.");
+    expect(homeSource).toContain('<Link href="/scientific-committee"');
+    expect(homeSource).toContain("Meet the Scientific Committee");
     expect(homeSource).toContain("Local Organizing Committee");
     expect(homeSource).toContain('<Link href="/conference-organization-unit"');
     expect(homeSource).toContain("Meet the leaders and members");

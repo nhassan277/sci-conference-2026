@@ -155,7 +155,7 @@ export default function Sci2027Home() {
               <article className="border border-[#063760] bg-[#063760] p-7 text-white shadow-[0_20px_45px_rgba(6,55,96,0.16)] sm:p-8">
                 <Sparkles className="h-6 w-6 text-[#f0ca57]" />
                 <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f0ca57]">Scientific Committee</p>
-                <p className="mt-4 font-serif text-3xl font-bold">To be announced.</p>
+                <Link href="/scientific-committee" className="mt-8 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.11em] text-[#f0ca57] underline decoration-[#f0ca57] decoration-2 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0ca57]">Meet the Scientific Committee <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /></Link>
               </article>
               <article className="border border-[#d3a725]/45 bg-[#f8f3e7] p-7 text-[#063760] shadow-sm sm:p-8">
                 <UsersRound className="h-6 w-6 text-[#ad8618]" />

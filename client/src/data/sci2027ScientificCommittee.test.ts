@@ -1,0 +1,106 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Router } from "wouter";
+import { describe, expect, it } from "vitest";
+
+const path = (file: string) => resolve(process.cwd(), file);
+const source = (file: string) => existsSync(path(file)) ? readFileSync(path(file), "utf8") : "";
+const rosterPath = "client/src/data/sci2027ScientificCommittee.ts";
+const pagePath = "client/src/pages/Sci2027ScientificCommittee.tsx";
+const getCommittee = async () => existsSync(path(rosterPath))
+  ? (await import("./sci2027ScientificCommittee")).sci2027ScientificCommittee
+  : undefined;
+
+const approved = [
+  [1, "Prof. Salwa Farouk Thabet", "Zoology", "Professor of Molecular Biology"],
+  [1, "Prof. Maymouna Abdel Aziz Mohamed Kurd", "Botany", "Professor of Plant Physiology"],
+  [2, "Prof. Abdelhamid Wagdy El-Manawy", "Geology", "Professor of Economic Geology and Mineralogy"],
+  [2, "Prof. Mohamed Magdy Abdel Wahab", "Astronomy, Space Science and Meteorology", "Professor of Numerical Weather Prediction and Climate Change"],
+  [3, "Prof. Ahmed Helmy Mahmoud El Wahi", "Chemistry", "Professor of Organic Chemistry"],
+  [3, "Prof. Ahmed Galal Helmy", "Chemistry", "Professor of Electrochemistry"],
+  [4, "Prof. Gamal Abdel Nasser Madbouly", "Physics", "Professor of Solid-State Physics"],
+  [4, "Prof. Mohamed Abdel Hady Saleh", "Physics", "Professor of Theoretical Nuclear Physics"],
+  [4, "Prof. Fawzy Ahmed Abdel Salam", "Astronomy, Space Science and Meteorology", "Professor of Space Dynamics"],
+  [5, "Prof. Areeg Saeed Mohamed Abdallah", "Mathematics", "Professor of Artificial Intelligence"],
+  [5, "Prof. Abdo Elfiky", "Biophysics", "Professor of Molecular Biophysics and Structural Bioinformatics"],
+  [6, "Prof. Sahar Ahmed Ali Fadl Allah", "Chemistry", "Professor of Physical Chemistry"],
+];
+
+async function renderPage() {
+  expect(existsSync(path(pagePath)), "approved Scientific Committee page exists").toBe(true);
+  const Page = (await import("../pages/Sci2027ScientificCommittee")).default;
+  return renderToStaticMarkup(createElement(Router, { ssrPath: "/scientific-committee", children: createElement(Page) }));
+}
+
+describe("SCI 2027 approved Scientific Committee", () => {
+  it("preserves the exact twelve-member roster, departments, specialties and six source-order track groups", async () => {
+    const committee = await getCommittee();
+    expect(committee).toBeDefined();
+    expect(committee?.title).toBe("Scientific Committee");
+    expect(committee?.members.map(member => [member.track, member.name, member.department, member.expertise])).toEqual(approved);
+    expect([1, 2, 3, 4, 5, 6].map(track => committee?.members.filter(member => member.track === track).length)).toEqual([2, 2, 2, 3, 2, 1]);
+    expect(new Set(committee?.members.map(member => member.id)).size).toBe(12);
+    expect(committee?.members.at(-1)?.additionalRole).toBe("Intellectual Property Office Member");
+    expect(JSON.stringify(committee)).not.toMatch(/[\u0600-\u06FF]|To be announced|Keynote|Invited Speaker/u);
+  });
+
+  it("appoints Gamal as the single chair without removing or duplicating his Track 4 membership", async () => {
+    const committee = await getCommittee();
+    expect(committee?.chairRole).toBe("Scientific Committee Chair");
+    const chairs = committee?.members.filter(member => member.id === committee.chairMemberId);
+    expect(chairs).toHaveLength(1);
+    expect(chairs?.[0]).toMatchObject({ name: "Prof. Gamal Abdel Nasser Madbouly", track: 4, department: "Physics", expertise: "Professor of Solid-State Physics" });
+  });
+
+  it("renders twelve text-only accessible member articles in source order with existing track headings", async () => {
+    const html = await renderPage();
+    expect(html.match(/<article\b[^>]*id="scientific-member-/gu)).toHaveLength(12);
+    expect(html.match(/<section\b[^>]*id="scientific-track-/gu)).toHaveLength(6);
+    const h3Names = [...html.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/gu)].map(match => match[1]);
+    expect(h3Names).toEqual(approved.map(row => row[1]));
+    for (const [_, name, department, expertise] of approved) {
+      expect(html).toContain(name);
+      expect(html).toContain(department);
+      expect(html).toContain(expertise);
+    }
+    expect(html).toContain("Life Sciences and Biodiversity");
+    expect(html).toContain("Innovation, Entrepreneurship and Science for Society");
+    const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/u)?.[0] ?? "";
+    expect(main).not.toMatch(/<img|Photo to be announced|[\u0600-\u06FF]/u);
+    expect(main).toContain("Intellectual Property Office Member");
+  });
+
+  it("features the chair and links directly to his marked Track 4 card", async () => {
+    const committee = await getCommittee();
+    const html = await renderPage();
+    expect(html).toContain(`href="#scientific-member-${committee?.chairMemberId}"`);
+    const card = html.match(new RegExp(`<article\\b[^>]*id="scientific-member-${committee?.chairMemberId}"[\\s\\S]*?<\\/article>`))?.[0] ?? "";
+    expect(card).toContain("Scientific Committee Chair");
+    expect(card).toContain("Professor of Solid-State Physics");
+    expect(html.match(/Scientific Committee Chair/gu)).toHaveLength(2);
+  });
+
+  it("wires the new route and shared navigation without replacing the existing committee route", () => {
+    const app = source("client/src/App.tsx");
+    const header = source("client/src/components/Sci2027Header.tsx");
+    expect(app).toContain('path={"/scientific-committee"} component={Sci2027ScientificCommittee}');
+    expect(app).toContain('path={"/conference-organization-unit"} component={Sci2027OrganizationUnit}');
+    expect(header).toContain('{ href: "/scientific-committee", label: "Scientific Committee" }');
+    expect(header.indexOf('href: "/scientific-committee"')).toBeGreaterThan(header.indexOf('href: "/conference-organization-unit"'));
+    expect(header.indexOf('href: "/scientific-committee"')).toBeLessThan(header.indexOf('href: "/programme"'));
+    const manifest = JSON.parse(source("client/public/manus-routes.json") || '{"routes":[]}');
+    expect(manifest.routes).toContainEqual({ path: "/scientific-committee", title: "Scientific Committee" });
+  });
+
+  it("replaces only the scientific homepage placeholder with a named committee link", () => {
+    const home = source("client/src/pages/Sci2027Home.tsx");
+    const committeeSection = home.match(/<section id="conference-committees"[\s\S]*?<\/section>/u)?.[0] ?? "";
+    expect(committeeSection).toContain('href="/scientific-committee"');
+    expect(committeeSection).toContain("Meet the Scientific Committee");
+    expect(committeeSection).not.toContain("To be announced.");
+    expect(committeeSection).toContain('href="/conference-organization-unit"');
+    expect(committeeSection).toContain("Meet the leaders and members");
+  });
+});
