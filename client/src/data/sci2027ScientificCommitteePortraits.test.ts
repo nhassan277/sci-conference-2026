@@ -18,6 +18,7 @@ const portraitIds = [
   "ahmed-galal-helmy",
   "gamal-abdel-nasser-madbouly",
   "mohamed-abdel-hady-saleh",
+  "fawzy-ahmed-abdel-salam",
   "areeg-saeed-mohamed-abdallah",
   "abdo-elfiky",
   "sahar-ahmed-ali-fadl-allah",
@@ -26,9 +27,9 @@ const html = () => renderToStaticMarkup(createElement(Router, { ssrPath: "/scien
 const card = (markup: string, id: string) => markup.match(new RegExp(`<article\\b[^>]*id="scientific-member-${id}"[\\s\\S]*?<\\/article>`))?.[0] ?? "";
 
 describe("approved Scientific Committee portraits", () => {
-  it("adds exactly ten portraits in existing order and leaves the two unsupplied members without image metadata", () => {
+  it("adds exactly eleven portraits in existing order and leaves the unsupplied member without image metadata", () => {
     expect(members.filter(member => member.portrait).map(member => member.id)).toEqual(portraitIds);
-    expect(members.filter(member => !member.portrait).map(member => member.id)).toEqual(["mohamed-magdy-abdel-wahab", "fawzy-ahmed-abdel-salam"]);
+    expect(members.filter(member => !member.portrait).map(member => member.id)).toEqual(["mohamed-magdy-abdel-wahab"]);
     expect(members).toHaveLength(12);
   });
 
@@ -52,7 +53,8 @@ describe("approved Scientific Committee portraits", () => {
       expect(bytes.toString("latin1")).toContain("VP8L");
     }
     expect(members.find(member => member.id === "sahar-ahmed-ali-fadl-allah")?.portrait?.width).toBe(200);
-    expect(new Set(members.filter(member => member.portrait).map(member => member.portrait?.url)).size).toBe(10);
+    expect(members.find(member => member.id === "fawzy-ahmed-abdel-salam")?.portrait).toMatchObject({ width: 479, height: 479, alt: "Portrait of Prof. Fawzy Ahmed Abdel Salam" });
+    expect(new Set(members.filter(member => member.portrait).map(member => member.portrait?.url)).size).toBe(11);
   });
 
   it("renders only the supplied card photos with small contain-fitted viewports, dimensions, alt text and lazy loading", () => {
@@ -81,7 +83,7 @@ describe("approved Scientific Committee portraits", () => {
     const member = members.find(member => member.id === sci2027ScientificCommittee.chairMemberId)!;
     const markup = html();
     const main = markup.match(/<main\b[^>]*>[\s\S]*?<\/main>/u)?.[0] ?? "";
-    expect(main.match(/<img\b/gu)).toHaveLength(11);
+    expect(main.match(/<img\b/gu)).toHaveLength(12);
     const aside = main.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/u)?.[0] ?? "";
     expect(aside).toContain(`src="${member.portrait?.url}"`);
     expect(aside).toContain('loading="eager"');

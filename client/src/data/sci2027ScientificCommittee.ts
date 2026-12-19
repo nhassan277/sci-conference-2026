@@ -89,6 +89,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       name: "Prof. Fawzy Ahmed Abdel Salam",
       department: "Astronomy, Space Science and Meteorology",
       expertise: "Professor of Space Dynamics",
+      portrait: { url: "/sci-2027/portraits/scientific-fawzy-ahmed-abdel-salam.9d425ff6.webp", width: 479, height: 479, alt: "Portrait of Prof. Fawzy Ahmed Abdel Salam" },
     },
     {
       id: "areeg-saeed-mohamed-abdallah",
