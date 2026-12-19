@@ -50,6 +50,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       name: "Prof. Mohamed Magdy Abdel Wahab",
       department: "Astronomy, Space Science and Meteorology",
       expertise: "Professor of Numerical Weather Prediction and Climate Change",
+      portrait: { url: "/sci-2027/portraits/scientific-mohamed-magdy-abdel-wahab.b33b38fc.webp", width: 768, height: 768, alt: "Portrait of Prof. Mohamed Magdy Abdel Wahab" },
     },
     {
       id: "ahmed-helmy-mahmoud-el-wahi",

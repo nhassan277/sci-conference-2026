@@ -54,7 +54,7 @@ describe("SCI 2027 approved Scientific Committee", () => {
     expect(chairs?.[0]).toMatchObject({ name: "Prof. Gamal Abdel Nasser Madbouly", track: 4, department: "Physics", expertise: "Professor of Solid-State Physics" });
   });
 
-  it("renders twelve accessible member articles in source order with existing track headings and eleven approved portraits", async () => {
+  it("renders twelve accessible member articles in source order with existing track headings and twelve approved portraits", async () => {
     const html = await renderPage();
     expect(html.match(/<article\b[^>]*id="scientific-member-/gu)).toHaveLength(12);
     expect(html.match(/<section\b[^>]*id="scientific-track-/gu)).toHaveLength(6);
@@ -68,7 +68,7 @@ describe("SCI 2027 approved Scientific Committee", () => {
     expect(html).toContain("Life Sciences and Biodiversity");
     expect(html).toContain("Innovation, Entrepreneurship and Science for Society");
     const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/u)?.[0] ?? "";
-    expect(main.match(/<img\b/gu)).toHaveLength(12);
+    expect(main.match(/<img\b/gu)).toHaveLength(13);
     expect(main).not.toMatch(/Photo to be announced|[\u0600-\u06FF]/u);
     expect(main).toContain("Intellectual Property Office Member");
   });
