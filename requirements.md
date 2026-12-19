@@ -12,7 +12,7 @@ Retain the independent /conference-organization-unit page and current twelve art
 
 ## Scientific Committee
 
-The organizer approved a standalone /scientific-committee page and Scientific Committee navigation immediately after Local Organizing Committee. Replace only the Scientific Committee To be announced placeholder in the homepage conference-committees section with Meet the Scientific Committee linking to the page. Preserve the neighboring organizing committee article and all existing navigation relative order.
+The organizer has temporarily hidden the Scientific Committee from public view. Keep the complete standalone page, twelve-member data and portraits in the project unchanged for later restoration, but disconnect /scientific-committee from the public app route/import, shared desktop/mobile navigation, homepage card/link and public route manifest. Direct visits must display the existing NotFound fallback instead of the committee. Do not replace it with a public announcement or reveal member details. Preserve the neighboring organizing committee article and all other navigation order; avoid an empty homepage card column. This supersedes the earlier public page/navigation/homepage-link approval only while hidden.
 
 Use the twelve English display names and exact departments/expertise in client/src/data/sci2027ScientificCommittee.ts. Membership follows the supplied table and existing six track names, with counts 2, 2, 2, 3, 2, 1. Do not relocate members based on perceived thematic fit. Omit the empty thirteenth row. Do not label these members keynote or invited speakers, and retain existing speaker announcement status.
 

@@ -83,23 +83,32 @@ describe("SCI 2027 approved Scientific Committee", () => {
     expect(html.match(/Scientific Committee Chair/gu)).toHaveLength(2);
   });
 
-  it("wires the new route and shared navigation without replacing the existing committee route", () => {
+  it("temporarily disconnects public route and navigation while preserving the existing organizing route", async () => {
     const app = source("client/src/App.tsx");
-    const header = source("client/src/components/Sci2027Header.tsx");
-    expect(app).toContain('path={"/scientific-committee"} component={Sci2027ScientificCommittee}');
+    expect(app).not.toContain("Sci2027ScientificCommittee");
+    expect(app).not.toContain('path={"/scientific-committee"}');
     expect(app).toContain('path={"/conference-organization-unit"} component={Sci2027OrganizationUnit}');
-    expect(header).toContain('{ href: "/scientific-committee", label: "Scientific Committee" }');
-    expect(header.indexOf('href: "/scientific-committee"')).toBeGreaterThan(header.indexOf('href: "/conference-organization-unit"'));
-    expect(header.indexOf('href: "/scientific-committee"')).toBeLessThan(header.indexOf('href: "/programme"'));
+    expect(app).toContain('<Route component={NotFound} />');
+    const Header = (await import("../components/Sci2027Header")).default;
+    const header = renderToStaticMarkup(createElement(Router, { ssrPath: "/", children: createElement(Header) }));
+    expect(header).not.toMatch(/scientific-committee|Scientific Committee/u);
+    expect(header).toContain('href="/conference-organization-unit"');
+    expect(header).toContain('href="/programme"');
+    expect(header.indexOf('href="/conference-organization-unit"')).toBeLessThan(header.indexOf('href="/programme"'));
     const manifest = JSON.parse(source("client/public/manus-routes.json") || '{"routes":[]}');
-    expect(manifest.routes).toContainEqual({ path: "/scientific-committee", title: "Scientific Committee" });
+    expect(manifest.routes.map((route: { path: string }) => route.path)).not.toContain("/scientific-committee");
+    expect(manifest.routes).toContainEqual({ path: "/conference-organization-unit" });
+    expect(existsSync(path(pagePath))).toBe(true);
+    expect(existsSync(path(rosterPath))).toBe(true);
   });
 
-  it("replaces only the scientific homepage placeholder with a named committee link", () => {
-    const home = source("client/src/pages/Sci2027Home.tsx");
-    const committeeSection = home.match(/<section id="conference-committees"[\s\S]*?<\/section>/u)?.[0] ?? "";
-    expect(committeeSection).toContain('href="/scientific-committee"');
-    expect(committeeSection).toContain("Meet the Scientific Committee");
+  it("hides the scientific homepage card and link without removing the organizing committee card", async () => {
+    const Home = (await import("../pages/Sci2027Home")).default;
+    const home = renderToStaticMarkup(createElement(Router, { ssrPath: "/", children: createElement(Home) }));
+    const committeeSection = home.match(/<section\b[^>]*id="conference-committees"[\s\S]*?<\/section>/u)?.[0] ?? "";
+    expect(committeeSection).not.toMatch(/scientific-committee|Scientific Committee/u);
+    expect(home).not.toContain('href="/scientific-committee"');
+    expect(committeeSection.match(/<article\b/gu)).toHaveLength(1);
     expect(committeeSection).not.toContain("To be announced.");
     expect(committeeSection).toContain('href="/conference-organization-unit"');
     expect(committeeSection).toContain("Meet the leaders and members");

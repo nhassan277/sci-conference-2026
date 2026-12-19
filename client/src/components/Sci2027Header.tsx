@@ -5,7 +5,6 @@ import { sci2027Content } from "@/data/sci2027Content";
 
 const navigation = [
   { href: "/conference-organization-unit", label: "Local Organizing Committee" },
-  { href: "/scientific-committee", label: "Scientific Committee" },
   { href: "/programme", label: "Programme" },
   { href: "/workshops", label: "Workshops" },
   { href: "/videos", label: "Watch SCI 2027" },

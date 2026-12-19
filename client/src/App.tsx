@@ -17,7 +17,6 @@ import Sci2026Archive from "./pages/Sci2026Archive";
 import Sci2027Sponsorship from "./pages/Sci2027Sponsorship";
 import Sci2027Videos from "./pages/Sci2027Videos";
 import Sci2027OrganizationUnit from "./pages/Sci2027OrganizationUnit";
-import Sci2027ScientificCommittee from "./pages/Sci2027ScientificCommittee";
 import Sci2027MediaRegistration from "./pages/Sci2027MediaRegistration";
 import Sci2027SponsorRegistration from "./pages/Sci2027SponsorRegistration";
 import Support from "./pages/Support";
@@ -62,7 +61,6 @@ function Router() {
       <Route path={"/media-registration-2027"} component={Sci2027MediaRegistration} />
       <Route path={"/sponsor-registration-2027"} component={Sci2027SponsorRegistration} />
       <Route path={"/conference-organization-unit"} component={Sci2027OrganizationUnit} />
-      <Route path={"/scientific-committee"} component={Sci2027ScientificCommittee} />
       <Route path={"/schedule"} component={Sci2027Programme} />
       <Route path={"/archive-2026"} component={Sci2026Archive} />
       <Route path={"/support"} component={Support} />
