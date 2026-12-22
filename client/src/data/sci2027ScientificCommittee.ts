@@ -49,6 +49,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 2,
       name: "Prof. Wafaa Amer",
       department: "Botany",
+      portrait: { url: "/sci-2027/portraits/scientific-wafaa-amer.059b2364.webp", width: 447, height: 447, alt: "Portrait of Prof. Wafaa Amer" },
     },
     {
       id: "ahmed-galal-helmy",
@@ -63,6 +64,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 3,
       name: "Prof. Sayed Riyad",
       department: "Chemistry",
+      portrait: { url: "/sci-2027/portraits/scientific-sayed-riyad.8b521ad5.webp", width: 447, height: 447, alt: "Portrait of Prof. Sayed Riyad" },
     },
     {
       id: "azza-shoukry",
@@ -100,6 +102,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 4,
       name: "Prof. Osama Shalabia",
       department: "Astronomy, Space Science and Meteorology",
+      portrait: { url: "/sci-2027/portraits/scientific-osama-shalabia.da857ffb.webp", width: 200, height: 200, alt: "Portrait of Prof. Osama Shalabia" },
     },
     {
       id: "areeg-saeed-mohamed-abdallah",

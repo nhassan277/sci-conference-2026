@@ -70,7 +70,7 @@ describe("SCI 2027 approved Scientific Committee", () => {
     expect(html).toContain("Life Sciences and Biodiversity");
     expect(html).toContain("Innovation, Entrepreneurship and Science for Society");
     const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/u)?.[0] ?? "";
-    expect(main.match(/<img\b/gu)).toHaveLength(12);
+    expect(main.match(/<img\b/gu)).toHaveLength(15);
     expect(main).not.toMatch(/Photo to be announced|[\u0600-\u06FF]/u);
     expect(main).toContain("Intellectual Property Office Member");
   });
@@ -127,7 +127,7 @@ describe("SCI 2027 approved Scientific Committee", () => {
       const member = committee?.members.find(member => member.id === id);
       expect(member, id).toBeDefined();
       expect(member?.expertise).toBeUndefined();
-      if (id !== "azza-shoukry") expect(member?.portrait).toBeUndefined();
+      expect(member?.portrait).toBeDefined();
       const card = html.match(new RegExp(`<article\\b[^>]*id="scientific-member-${id}"[\\s\\S]*?<\\/article>`))?.[0] ?? "";
       expect(card).not.toMatch(/<p[^>]*><\/p>|Photo to be announced|aspect-\[4\/5\]/u);
     }
