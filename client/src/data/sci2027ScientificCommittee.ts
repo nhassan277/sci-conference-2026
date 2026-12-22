@@ -3,7 +3,7 @@ export type ScientificCommitteeMember = {
   track: number;
   name: string;
   department: string;
-  expertise: string;
+  expertise?: string;
   additionalRole?: string;
   portrait?: { url: string; width: number; height: number; alt: string };
 };
@@ -45,20 +45,10 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       portrait: { url: "/sci-2027/portraits/scientific-abdelhamid-wagdy-el-manawy.51c2a1f3.webp", width: 430, height: 430, alt: "Portrait of Prof. Abdelhamid Wagdy El-Manawy" },
     },
     {
-      id: "mohamed-magdy-abdel-wahab",
+      id: "wafaa-amer",
       track: 2,
-      name: "Prof. Mohamed Magdy Abdel Wahab",
-      department: "Astronomy, Space Science and Meteorology",
-      expertise: "Professor of Numerical Weather Prediction and Climate Change",
-      portrait: { url: "/sci-2027/portraits/scientific-mohamed-magdy-abdel-wahab.b33b38fc.webp", width: 768, height: 768, alt: "Portrait of Prof. Mohamed Magdy Abdel Wahab" },
-    },
-    {
-      id: "ahmed-helmy-mahmoud-el-wahi",
-      track: 3,
-      name: "Prof. Ahmed Helmy Mahmoud El Wahi",
-      department: "Chemistry",
-      expertise: "Professor of Organic Chemistry",
-      portrait: { url: "/sci-2027/portraits/scientific-ahmed-helmy-mahmoud-el-wahi.bc2a386f.webp", width: 227, height: 227, alt: "Portrait of Prof. Ahmed Helmy Mahmoud El Wahi" },
+      name: "Prof. Wafaa Amer",
+      department: "Botany",
     },
     {
       id: "ahmed-galal-helmy",
@@ -67,6 +57,19 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       department: "Chemistry",
       expertise: "Professor of Electrochemistry",
       portrait: { url: "/sci-2027/portraits/scientific-ahmed-galal-helmy.ecc44128.webp", width: 227, height: 227, alt: "Portrait of Prof. Ahmed Galal Helmy" },
+    },
+    {
+      id: "sayed-riyad",
+      track: 3,
+      name: "Prof. Sayed Riyad",
+      department: "Chemistry",
+    },
+    {
+      id: "azza-shoukry",
+      track: 3,
+      name: "Prof. Azza Shoukry",
+      department: "Chemistry",
+      portrait: { url: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/IsOEBmatIRWgXvnu.png", width: 600, height: 800, alt: "Portrait of Prof. Azza Shoukry" },
     },
     {
       id: "gamal-abdel-nasser-madbouly",
@@ -91,6 +94,12 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       department: "Astronomy, Space Science and Meteorology",
       expertise: "Professor of Space Dynamics",
       portrait: { url: "/sci-2027/portraits/scientific-fawzy-ahmed-abdel-salam.9d425ff6.webp", width: 479, height: 479, alt: "Portrait of Prof. Fawzy Ahmed Abdel Salam" },
+    },
+    {
+      id: "osama-shalabia",
+      track: 4,
+      name: "Prof. Osama Shalabia",
+      department: "Astronomy, Space Science and Meteorology",
     },
     {
       id: "areeg-saeed-mohamed-abdallah",

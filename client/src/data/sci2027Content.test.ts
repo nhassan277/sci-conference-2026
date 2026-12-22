@@ -730,15 +730,15 @@ describe("SCI 2027 public content", () => {
     expect(homeSource.slice(homeSource.indexOf("<main>"), patronagePosition).match(/<section\b/g)).toHaveLength(2);
   });
 
-  it("keeps Local Organizing Committee after patronage while the Scientific Committee is temporarily hidden", () => {
+  it("announces the Scientific and Local Organizing Committees after patronage without duplicating the leader roster", () => {
     const homeSource = readFileSync(projectPath("client/src/pages/Sci2027Home.tsx"), "utf8");
     const committeesPosition = homeSource.indexOf('id="conference-committees"');
 
     expect(committeesPosition).toBeGreaterThan(homeSource.indexOf("sci2027Content.patronage.map"));
     expect(committeesPosition).toBeLessThan(homeSource.indexOf('href="/programme-workshops"'));
-    expect(homeSource).not.toContain("Scientific Committee");
-    expect(homeSource).not.toContain('<Link href="/scientific-committee"');
-    expect(homeSource).not.toContain("Meet the Scientific Committee");
+    expect(homeSource).toContain("Scientific Committee");
+    expect(homeSource).toContain('<Link href="/scientific-committee"');
+    expect(homeSource).toContain("Meet the Scientific Committee");
     expect(homeSource).toContain("Local Organizing Committee");
     expect(homeSource).toContain('<Link href="/conference-organization-unit"');
     expect(homeSource).toContain("Meet the leaders and members");

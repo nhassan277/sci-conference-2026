@@ -14,9 +14,8 @@ const portraitIds = [
   "salwa-farouk-thabet",
   "maymouna-abdel-aziz-mohamed-kurd",
   "abdelhamid-wagdy-el-manawy",
-  "mohamed-magdy-abdel-wahab",
-  "ahmed-helmy-mahmoud-el-wahi",
   "ahmed-galal-helmy",
+  "azza-shoukry",
   "gamal-abdel-nasser-madbouly",
   "mohamed-abdel-hady-saleh",
   "fawzy-ahmed-abdel-salam",
@@ -28,14 +27,14 @@ const html = () => renderToStaticMarkup(createElement(Router, { ssrPath: "/scien
 const card = (markup: string, id: string) => markup.match(new RegExp(`<article\\b[^>]*id="scientific-member-${id}"[\\s\\S]*?<\\/article>`))?.[0] ?? "";
 
 describe("approved Scientific Committee portraits", () => {
-  it("provides portraits for all twelve approved members in existing order", () => {
+  it("preserves ten retained portraits and reuses Azza's supplied photo without placeholders for three unsupplied members", () => {
     expect(members.filter(member => member.portrait).map(member => member.id)).toEqual(portraitIds);
-    expect(members.filter(member => !member.portrait).map(member => member.id)).toEqual([]);
-    expect(members).toHaveLength(12);
+    expect(members.filter(member => !member.portrait).map(member => member.id)).toEqual(["wafaa-amer", "sayed-riyad", "osama-shalabia"]);
+    expect(members).toHaveLength(14);
   });
 
-  it("ships separate content-hashed lossless WebP portraits with exact dimensions and member-specific alternative text", async () => {
-    for (const id of portraitIds) {
+  it("keeps retained lossless local portraits unchanged and reuses Azza's existing original with correct dimensions", async () => {
+    for (const id of portraitIds.filter(id => id !== "azza-shoukry")) {
       const member = members.find(member => member.id === id)!;
       expect(member.portrait, id).toBeDefined();
       const portrait = member.portrait!;
@@ -55,8 +54,8 @@ describe("approved Scientific Committee portraits", () => {
     }
     expect(members.find(member => member.id === "sahar-ahmed-ali-fadl-allah")?.portrait?.width).toBe(200);
     expect(members.find(member => member.id === "fawzy-ahmed-abdel-salam")?.portrait).toMatchObject({ width: 479, height: 479, alt: "Portrait of Prof. Fawzy Ahmed Abdel Salam" });
-    expect(members.find(member => member.id === "mohamed-magdy-abdel-wahab")?.portrait).toMatchObject({ width: 768, height: 768, alt: "Portrait of Prof. Mohamed Magdy Abdel Wahab" });
-    expect(new Set(members.filter(member => member.portrait).map(member => member.portrait?.url)).size).toBe(12);
+    expect(members.find(member => member.id === "azza-shoukry")?.portrait).toEqual({ url: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/IsOEBmatIRWgXvnu.png", width: 600, height: 800, alt: "Portrait of Prof. Azza Shoukry" });
+    expect(new Set(members.filter(member => member.portrait).map(member => member.portrait?.url)).size).toBe(11);
   });
 
   it("renders only the supplied card photos with small contain-fitted viewports, dimensions, alt text and lazy loading", () => {
@@ -85,7 +84,7 @@ describe("approved Scientific Committee portraits", () => {
     const member = members.find(member => member.id === sci2027ScientificCommittee.chairMemberId)!;
     const markup = html();
     const main = markup.match(/<main\b[^>]*>[\s\S]*?<\/main>/u)?.[0] ?? "";
-    expect(main.match(/<img\b/gu)).toHaveLength(13);
+    expect(main.match(/<img\b/gu)).toHaveLength(12);
     const aside = main.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/u)?.[0] ?? "";
     expect(aside).toContain(`src="${member.portrait?.url}"`);
     expect(aside).toContain('loading="eager"');

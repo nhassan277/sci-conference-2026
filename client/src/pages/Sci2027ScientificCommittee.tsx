@@ -129,7 +129,9 @@ export default function Sci2027ScientificCommittee() {
                             <p className="mt-3 break-words text-xs font-extrabold uppercase tracking-[0.12em] leading-5 text-[#0d638b]">
                               {member.department}
                             </p>
-                            <p className="mt-3 break-words text-sm leading-6 text-[#617986]">{member.expertise}</p>
+                            {member.expertise && (
+                              <p className="mt-3 break-words text-sm leading-6 text-[#617986]">{member.expertise}</p>
+                            )}
                             {member.additionalRole && (
                               <p className="mt-4 border-t border-[#063760]/10 pt-3 break-words text-xs font-semibold leading-5 text-[#456374]">
                                 {member.additionalRole}
