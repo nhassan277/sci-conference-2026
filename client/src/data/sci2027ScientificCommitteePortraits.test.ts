@@ -59,7 +59,7 @@ describe("approved Scientific Committee portraits", () => {
     expect(members.find(member => member.id === "fawzy-ahmed-abdel-salam")?.portrait).toMatchObject({ width: 479, height: 479, alt: "Portrait of Prof. Fawzy Ahmed Abdel Salam" });
     expect(members.find(member => member.id === "wafaa-amer")?.portrait).toMatchObject({ width: 447, height: 447, alt: "Portrait of Prof. Wafaa Amer" });
     expect(members.find(member => member.id === "sayed-riyad")?.portrait).toMatchObject({ width: 447, height: 447, alt: "Portrait of Prof. Sayed Riyad" });
-    expect(members.find(member => member.id === "osama-shalabia")?.portrait).toMatchObject({ width: 200, height: 200, alt: "Portrait of Prof. Osama Shalabia" });
+    expect(members.find(member => member.id === "osama-shalabia")?.portrait).toMatchObject({ width: 200, height: 200, alt: "Portrait of Prof. Osama Shalabiea" });
     expect(members.find(member => member.id === "azza-shoukry")?.portrait).toEqual({ url: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/IsOEBmatIRWgXvnu.png", width: 600, height: 800, alt: "Portrait of Prof. Azza Shoukry" });
     expect(new Set(members.filter(member => member.portrait).map(member => member.portrait?.url)).size).toBe(14);
   });

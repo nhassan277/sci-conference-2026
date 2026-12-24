@@ -49,6 +49,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 2,
       name: "Prof. Wafaa Amer",
       department: "Botany",
+      expertise: "Professor of Flora and Taxonomy",
       portrait: { url: "/sci-2027/portraits/scientific-wafaa-amer.059b2364.webp", width: 447, height: 447, alt: "Portrait of Prof. Wafaa Amer" },
     },
     {
@@ -64,6 +65,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 3,
       name: "Prof. Sayed Riyad",
       department: "Chemistry",
+      expertise: "Professor of Organic Chemistry",
       portrait: { url: "/sci-2027/portraits/scientific-sayed-riyad.8b521ad5.webp", width: 447, height: 447, alt: "Portrait of Prof. Sayed Riyad" },
     },
     {
@@ -71,6 +73,7 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
       track: 3,
       name: "Prof. Azza Shoukry",
       department: "Chemistry",
+      expertise: "Professor of Inorganic Chemistry",
       portrait: { url: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/IsOEBmatIRWgXvnu.png", width: 600, height: 800, alt: "Portrait of Prof. Azza Shoukry" },
     },
     {
@@ -100,9 +103,10 @@ export const sci2027ScientificCommittee: ScientificCommittee = {
     {
       id: "osama-shalabia",
       track: 4,
-      name: "Prof. Osama Shalabia",
+      name: "Prof. Osama Shalabiea",
       department: "Astronomy, Space Science and Meteorology",
-      portrait: { url: "/sci-2027/portraits/scientific-osama-shalabia.da857ffb.webp", width: 200, height: 200, alt: "Portrait of Prof. Osama Shalabia" },
+      expertise: "Professor of Astrophysics and Space Science",
+      portrait: { url: "/sci-2027/portraits/scientific-osama-shalabia.da857ffb.webp", width: 200, height: 200, alt: "Portrait of Prof. Osama Shalabiea" },
     },
     {
       id: "areeg-saeed-mohamed-abdallah",

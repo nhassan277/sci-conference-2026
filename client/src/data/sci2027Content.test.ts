@@ -694,9 +694,10 @@ describe("SCI 2027 public content", () => {
     expect(patronage.map((patron) => patron.name)).toEqual([
       "Prof. Mohamed Sami Abdel-Sadek",
       "Prof. Sohair Ramadan Fahmy",
-      "Prof. Amal Soliman",
+      "Prof. Amel Soliman",
       "Prof. Walid Rahouma",
     ]);
+    expect(JSON.stringify(patronage)).not.toContain("Prof. Amal Soliman");
     expect(patronage[1]).toMatchObject({
       photo: {
         alt: "Prof. Sohair Ramadan Fahmy, Dean of the Faculty of Science, Cairo University.",
@@ -707,7 +708,7 @@ describe("SCI 2027 public content", () => {
     expect(patronage[2]).toMatchObject({
       role: "Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University",
       photo: {
-        alt: "Prof. Amal Soliman, Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University.",
+        alt: "Prof. Amel Soliman, Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University.",
         fit: "contain",
       },
     });

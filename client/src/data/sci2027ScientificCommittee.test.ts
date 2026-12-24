@@ -17,14 +17,14 @@ const approved = [
   [1, "Prof. Salwa Farouk Thabet", "Zoology", "Professor of Molecular Biology"],
   [1, "Prof. Maymouna Abdel Aziz Mohamed Kurd", "Botany", "Professor of Plant Physiology"],
   [2, "Prof. Abdelhamid Wagdy El-Manawy", "Geology", "Professor of Economic Geology and Mineralogy"],
-  [2, "Prof. Wafaa Amer", "Botany", undefined],
+  [2, "Prof. Wafaa Amer", "Botany", "Professor of Flora and Taxonomy"],
   [3, "Prof. Ahmed Galal Helmy", "Chemistry", "Professor of Electrochemistry"],
-  [3, "Prof. Sayed Riyad", "Chemistry", undefined],
-  [3, "Prof. Azza Shoukry", "Chemistry", undefined],
+  [3, "Prof. Sayed Riyad", "Chemistry", "Professor of Organic Chemistry"],
+  [3, "Prof. Azza Shoukry", "Chemistry", "Professor of Inorganic Chemistry"],
   [4, "Prof. Gamal Abdel Nasser Madbouly", "Physics", "Professor of Solid-State Physics"],
   [4, "Prof. Mohamed Abdel Hady Saleh", "Physics", "Professor of Theoretical Nuclear Physics"],
   [4, "Prof. Fawzy Ahmed Abdel Salam", "Astronomy, Space Science and Meteorology", "Professor of Space Dynamics"],
-  [4, "Prof. Osama Shalabia", "Astronomy, Space Science and Meteorology", undefined],
+  [4, "Prof. Osama Shalabiea", "Astronomy, Space Science and Meteorology", "Professor of Astrophysics and Space Science"],
   [5, "Prof. Areeg Saeed Mohamed Abdallah", "Mathematics", "Professor of Artificial Intelligence"],
   [5, "Prof. Abdo Elfiky", "Biophysics", "Professor of Molecular Biophysics and Structural Bioinformatics"],
   [6, "Prof. Sahar Ahmed Ali Fadl Allah", "Chemistry", "Professor of Physical Chemistry"],
@@ -118,17 +118,19 @@ describe("SCI 2027 approved Scientific Committee", () => {
     expect(committeeSection).toContain("Meet the leaders and members");
   });
 
-  it("removes both retired members and does not inherit their portraits or academic specialties", async () => {
+  it("removes both retired members and renders the four organizer-confirmed academic specialties", async () => {
     const committee = await getCommittee();
     const html = await renderPage();
     expect(JSON.stringify(committee)).not.toMatch(/mohamed-magdy-abdel-wahab|ahmed-helmy-mahmoud-el-wahi|Prof\. Mohamed Magdy Abdel Wahab|Prof\. Ahmed Helmy Mahmoud El Wahi/u);
-    expect(html).not.toMatch(/mohamed-magdy-abdel-wahab|ahmed-helmy-mahmoud-el-wahi|Professor of Numerical Weather Prediction and Climate Change|Professor of Organic Chemistry/u);
+    expect(html).not.toMatch(/mohamed-magdy-abdel-wahab|ahmed-helmy-mahmoud-el-wahi|Professor of Numerical Weather Prediction and Climate Change|Prof\. Osama Shalabia\b/u);
     for (const id of ["wafaa-amer", "sayed-riyad", "azza-shoukry", "osama-shalabia"]) {
       const member = committee?.members.find(member => member.id === id);
       expect(member, id).toBeDefined();
-      expect(member?.expertise).toBeUndefined();
+      expect(member?.expertise).toBe(approved.find(row => row[1] === member?.name)?.[3]);
       expect(member?.portrait).toBeDefined();
       const card = html.match(new RegExp(`<article\\b[^>]*id="scientific-member-${id}"[\\s\\S]*?<\\/article>`))?.[0] ?? "";
+      expect(card.match(/<p\b[^>]*>Professor of [^<]*<\/p>/gu)).toHaveLength(1);
+      expect(card).toContain(member?.expertise);
       expect(card).not.toMatch(/<p[^>]*><\/p>|Photo to be announced|aspect-\[4\/5\]/u);
     }
   });

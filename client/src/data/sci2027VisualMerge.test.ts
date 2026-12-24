@@ -20,7 +20,7 @@ describe("approved Lovable presentation merge", () => {
 
   it("adds the approved Conference Chair after the existing three patronage cards", () => {
     expect(sci2027Content.patronage.map(patron => patron.name)).toEqual([
-      "Prof. Mohamed Sami Abdel-Sadek", "Prof. Sohair Ramadan Fahmy", "Prof. Amal Soliman", "Prof. Walid Rahouma",
+      "Prof. Mohamed Sami Abdel-Sadek", "Prof. Sohair Ramadan Fahmy", "Prof. Amel Soliman", "Prof. Walid Rahouma",
     ]);
     expect(sci2027Content.patronage.at(-1)?.role).toBe("Conference Chair & Director of the Conference Organizing Unit");
     expect(sci2027Content.conferenceOrganizationUnit.members[0].role).toBe("Conference Chair & Director of the Conference Organizing Unit");

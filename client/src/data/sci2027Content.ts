@@ -227,13 +227,13 @@ export const sci2027Content = {
       },
     },
     {
-      name: "Prof. Amal Soliman",
+      name: "Prof. Amel Soliman",
       nameAr: "الأستاذ الدكتور أمل سليمان",
       role: "Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University",
       roleAr: "وكيلة الكلية لشئون الدراسات العليا والبحوث، كلية العلوم، جامعة القاهرة",
       photo: {
         url: "https://files.manuscdn.com/user_upload_by_module/session_file/118031311/AJJlImtkLNmGxwKj.webp",
-        alt: "Prof. Amal Soliman, Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University.",
+        alt: "Prof. Amel Soliman, Vice Dean for Postgraduate Studies and Research, Faculty of Science, Cairo University.",
         fit: "contain",
       },
     },
